@@ -1,0 +1,4 @@
+environment:
+  url: "http://metalmekid.duckdns.org:5000/"
+  browser: "chrome"
+  headless: false
