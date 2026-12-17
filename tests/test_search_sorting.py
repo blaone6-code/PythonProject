@@ -8,13 +8,12 @@ config = ConfigReader()
 BASE_URL = config.get("environment.url")
 
 
+@pytest.mark.parametrize("name", ["city", "habits"])
 @pytest.mark.parametrize(
-    ("name", "n", "filter_type"),
+    ("n", "filter_type"),
     [
-        ("city", 10, SortFilter.PRICE_ASC),
-        ("city", 15, SortFilter.PRICE_DESC),
-        ("habits", 10, SortFilter.PRICE_ASC),
-        ("habits", 15, SortFilter.PRICE_DESC),
+        (10, SortFilter.PRICE_ASC),
+        (15, SortFilter.PRICE_DESC),
     ],
 )
 def test_article_price_sorting(page, name, n, filter_type):
@@ -32,7 +31,7 @@ def test_article_price_sorting(page, name, n, filter_type):
 
     expected = sorted(prices, reverse=(filter_type is SortFilter.PRICE_DESC))
     assert prices == expected, (
-        f"Цены не отсортированы по {filter_type.value}:\n"
+        f"Цены не отсортированы по {filter_type}:\n"
         f"ожидалось: {expected}\n"
         f"фактически: {prices}"
     )
